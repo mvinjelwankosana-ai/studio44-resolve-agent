@@ -1,0 +1,81 @@
+{
+  "name": "Example project",
+  "client": "Client name",
+  "resolve_project": "Resolve project name",
+  "latest_cut": "Cut v1",
+  "fps": 25,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "mac_root": "/Users/<you>/Desktop/Projects/Example/",
+  "path_map": [
+    [
+      "/Users/<you>/Desktop/",
+      "~/mnt/Desktop/"
+    ],
+    [
+      "/Users/<you>/Downloads/",
+      "~/mnt/Downloads/"
+    ]
+  ],
+  "tracks": {
+    "V1": "A-roll (talking, lip-sync with A1)",
+    "V2": "cutaways",
+    "V3": "lower thirds",
+    "V4": "titles",
+    "V5": "explainer animations (alpha)",
+    "V6/V7": "logo end cards",
+    "A1": "dialogue",
+    "A3": "music beds"
+  },
+  "aroll_track": 1,
+  "cutaway_track": 2,
+  "overlay_tracks": [
+    5
+  ],
+  "title_tracks": [
+    3,
+    4
+  ],
+  "card_match": "END_",
+  "footage_prefixes": [
+    "IMG_",
+    "DSCF"
+  ],
+  "pieces_note": "list the pieces (reels, highlight reel) and their frame ranges here",
+  "cleared_music": [
+    "Track you have a licence for"
+  ],
+  "lower_thirds": {
+    "L01": "Name - Role"
+  },
+  "slomo_clips": [
+    "Phone /IMG_0001.mov"
+  ],
+  "grade": {
+    "phone_mid": [
+      0.36,
+      0.5
+    ],
+    "phone_sat": 1.06,
+    "fuji_mid": 0.42,
+    "fuji_sat": 1.15
+  },
+  "mix": {
+    "target_lufs": -16,
+    "true_peak": -1,
+    "bus_limiter_db": -1.5,
+    "open_db": -20,
+    "duck_db": -30,
+    "dialogue_folder": "Dialogue",
+    "dialogue_map": "_work/mix/sync_dial.json"
+  },
+  "graphics": {
+    "engine": "_work/anim",
+    "explainers": "Animations",
+    "style": "bold on dark panel, centre y 1150"
+  },
+  "deliver": "per piece In/Out; H.264 1080x1920 25p ~20 Mb/s, AAC 320; review copies: FOR REVIEW watermark + TC burn-in",
+  "open_questions": []
+}
