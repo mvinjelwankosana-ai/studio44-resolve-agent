@@ -1,6 +1,14 @@
 # Studio44 Resolve Agent
 
+**Lets Claude revise, grade, mix and check social video in the free version of DaVinci Resolve, without ever touching an approved cut.**
+
 An AI editing agent for **DaVinci Resolve**, built by [Nkosana Mvinjelwa](https://linktr.ee/mvinjelwankosana) at Studio44 Cape Town.
+
+**Who it's for:** video editors and small studios who cut reels, highlight reels and podcast clips in Resolve and want an AI to handle revision rounds, grading checks, audio and QC while they stay in charge of every change.
+
+![A lower third rendered by anim/lower_third.py](docs/lower-third.gif)
+
+*A lower third made with `anim/lower_third.py`: ProRes 4444 with alpha, shown here over a plain background.*
 
 Claude drives Resolve through this toolkit to revise, grade, mix and quality-check social video (reels, highlight reels, podcast cuts). It runs on the **free** version of Resolve, where external scripting isn't available, by writing Lua jobs that run inside Resolve's own console, plus Python tools for analysis, grading, audio and motion graphics.
 
@@ -27,7 +35,7 @@ It was built and proven on a real client project: a 12-reel social campaign plus
 - **Sync is sacred.** Audio is compared after every job; only the changes listed in the job may differ. A lip-sync shot only moves together with its line, and the music bed is re-ducked for that stretch only.
 - **Human checks.** Each stage reports what was done, what changed and any problems. The agent stops and asks about music licensing, names on lower thirds, which take to use, and anything that would move audio.
 
-## Running it
+## Quick start
 
 Open **Workspace > Console** in Resolve, choose Lua, and paste:
 
@@ -41,7 +49,11 @@ dofile(AGENT .. "lua/apply_job.lua")
 - The console has no `io` or `os.execute`, so results come back as one printed line. Create output folders from a shell first.
 - With Resolve Studio, the same logic can run from Python outside Resolve (DaVinciResolveScript).
 
-Python tools need Python 3, `numpy`, `Pillow` and `ffmpeg`.
+Python tools need Python 3, `numpy`, `Pillow` and `ffmpeg`. For example, to make a lower third like the one above:
+
+```bash
+python3 anim/lower_third.py --name "Jane Doe" --role "Founder, Example Co." --out lower_third.mov --preview preview.png
+```
 
 **Fonts:** the motion graphics use Cormorant Garamond and Montserrat (both free on Google Fonts, OFL licence). Download them and save them in `anim/font/` as `cg-400-normal.ttf`, `cg-400-italic.ttf`, `cg-500-normal.ttf`, `cg-600-normal.ttf`, `ms-400.ttf`, `ms-500.ttf` and `ms-600.ttf`.
 
@@ -63,3 +75,7 @@ Python tools need Python 3, `numpy`, `Pillow` and `ffmpeg`.
 - Grades: `SetCDL` and `CopyGrades` work from the API; `ExportLUT` does not.
 - At a dialogue join, finish the speaker's sentence under a cutaway, where lip-sync can't be seen, and add short fades on every audio edit.
 - Never leave a music-only stretch while a speaker's face is on screen.
+
+## More
+
+This is one of the Lusana agents (Lusana Cut). The others, including [Lusana Ask](https://github.com/mvinjelwankosana-ai/lusana-ask) and [Lusana Chase](https://github.com/mvinjelwankosana-ai/lusana-chase), are on my profile: [github.com/mvinjelwankosana-ai](https://github.com/mvinjelwankosana-ai). Follow along if they're useful to you.
